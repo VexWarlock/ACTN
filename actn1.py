@@ -1,45 +1,45 @@
 import random
 
-# ---------- Utilities ----------
 
-def modinv(a, p):
+def modinv(a, p):                    #functie inversul modular
     return pow(a, -1, p)
 
-def mod(a, p):
+
+def mod(a, p):                       #functie modul
     return a % p
 
 
-# ---------- Prime generation ----------
+#----------generare numar prim----------
 
 def generate_prime(bits=170):
     while True:
         p = random.getrandbits(bits)
         if p % 2 == 0:
             p += 1
-        if pow(2, p-1, p) == 1:
+        if pow(2, p-1, p) == 1:        #folosim teorema lui fermat
             return p
 
 
-# ---------- Horner polynomial evaluation ----------
+#----------rescriem polinomul cu Horner----------
 
 def horner(coeff, x, p):
-    result = coeff[-1]
+    result = coeff[-1]            #coef n
 
-    for i in range(len(coeff)-2, -1, -1):
+    for i in range(len(coeff)-2, -1, -1):    #parcurgem invers coeficientii
         result = (result * x + coeff[i]) % p
 
     return result
 
 
-# ---------- Encoding ----------
+# ----------ENCODING----------
 
-def encode(coeff, k, s, p):
+def encode(coeff, k, s, p):        #k-nr minim de puncte pt reconstructie,s-nr erori corectabile
 
-    n = k + 2*s
+    n = k + 2*s           #asiguram nr de puncte
     y = []
 
     for x in range(1, n+1):
-        y.append(horner(coeff, x, p))
+        y.append(horner(coeff, x, p))  #aplicam horner pe fiecare coef
 
     return y
 
@@ -68,7 +68,7 @@ def free_coefficient(A, z, p):
     return fc
 
 
-# ---------- Polynomial multiplication ----------
+# ----------multiplicare polinomiala----------
 
 def poly_mult(A, B, p):
 
@@ -130,7 +130,7 @@ def decode(z, k, s, p):
     return None
 
 
-# ---------- Example ----------
+#----------example----------
 
 p = 11
 
